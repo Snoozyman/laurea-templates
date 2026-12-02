@@ -241,4 +241,6 @@ As shown by @verhoef2021 and @braun2006...
 
 ## License
 
-CC BY-SA 3.0 — see [LICENSE](LICENSE).
+The package is MIT licensed, see [LICENSE](LICENSE). The starter files in `template/` are MIT-0: copy them into your own documents without keeping a notice.
+
+The Laurea logos are trademarks of Laurea University of Applied Sciences and are not covered by the license.

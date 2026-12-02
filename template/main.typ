@@ -1,4 +1,5 @@
-// Example usage of the Laurea thesis template
+// SPDX-License-Identifier: MIT-0
+// Example usage of the Laurea thesis template; this file is yours to change.
 // Compile with: typst compile main.typ
 
 #import "@local/laurea-templates:0.2.1": thesis, appendix

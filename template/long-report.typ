@@ -1,5 +1,6 @@
-// Example usage of the Laurea long-report template
-// Compile with: typst compile main.typ
+// SPDX-License-Identifier: MIT-0
+// Example usage of the Laurea long-report template; this file is yours to change.
+// Compile with: typst compile long-report.typ
 
 #import "@local/laurea-templates:0.2.1": long-report, appendix
 
