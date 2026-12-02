@@ -1,7 +1,7 @@
 // Example usage of the Laurea long-report template
 // Compile with: typst compile main.typ
 
-#import "@local/laurea-templates:0.2.0": long-report, appendix
+#import "@local/laurea-templates:0.2.1": long-report, appendix
 
 #show: long-report.with(
   title: [Digital Transformation in Small and Medium-sized Enterprises],

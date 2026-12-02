@@ -1,7 +1,7 @@
 // Example usage of the Laurea thesis template
 // Compile with: typst compile main.typ
 
-#import "@local/laurea-templates:0.2.0": thesis, appendix
+#import "@local/laurea-templates:0.2.1": thesis, appendix
 
 #show: thesis.with(
   title: [Digital Transformation in Small and Medium-sized Enterprises],

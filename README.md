@@ -62,7 +62,7 @@ This copies the package into Typst's local packages directory, on macOS `~/Libra
 Then scaffold a new project:
 
 ```bash
-typst init @local/laurea-templates:0.2.0 my-thesis
+typst init @local/laurea-templates:0.2.1 my-thesis
 cd my-thesis
 typst compile main.typ
 ```
@@ -71,20 +71,14 @@ The project folder contains both the thesis (`main.typ`) and long-report (`long-
 
 ### From Typst Universe
 
-```bash
-typst init @preview/laurea-templates:0.2.0 my-thesis
-cd my-thesis
-typst compile main.typ
-```
-
-The scaffolded templates import the package from `@local`, so if you created the project from `@preview`, change the import in `main.typ` and `long-report.typ` to `@preview/laurea-templates:0.2.0` first.
+Not published on Typst Universe yet. Until it is, install it locally as above.
 
 ### Manual local install (alternative)
 
 ```bash
-mkdir -p ~/.local/share/typst/packages/local/laurea-templates/0.2.0
-cp -r src typst.toml ~/.local/share/typst/packages/local/laurea-templates/0.2.0/
-cp -r template ~/.local/share/typst/packages/local/laurea-templates/0.2.0/
+mkdir -p ~/.local/share/typst/packages/local/laurea-templates/0.2.1
+cp -r src typst.toml ~/.local/share/typst/packages/local/laurea-templates/0.2.1/
+cp -r template ~/.local/share/typst/packages/local/laurea-templates/0.2.1/
 ```
 
 Then compile the template:
@@ -107,7 +101,7 @@ Both examples reference the sample bibliography at `template/references.bib`.
 ### Thesis
 
 ```typ
-#import "@local/laurea-templates:0.2.0": thesis, appendix
+#import "@local/laurea-templates:0.2.1": thesis, appendix
 
 #show: thesis.with(
   title: [Digital Transformation in SMEs],
@@ -129,7 +123,7 @@ Both examples reference the sample bibliography at `template/references.bib`.
 ### Long report
 
 ```typ
-#import "@local/laurea-templates:0.2.0": long-report, appendix
+#import "@local/laurea-templates:0.2.1": long-report, appendix
 
 #show: long-report.with(
   title: [Digital Transformation in SMEs],
