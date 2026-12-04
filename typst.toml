@@ -1,12 +1,12 @@
 [package]
-name = "laurea-templates"
-version = "0.2.2"
+name = "laurea-templates-unofficial"
+version = "0.3.0"
 entrypoint = "src/lib.typ"
 authors = ["Mikko Tuomikoski"]
-license = "MIT"
-description = "Laurea University of Applied Sciences thesis and report templates for Typst."
+license = "MIT AND MIT-0 AND CC-BY-SA-3.0"
+description = "Theses and reports at Laurea University of Applied Sciences."
 repository = "https://github.com/Snoozyman/laurea-templates"
-keywords = ["thesis", "laurea", "template", "university", "applied-sciences"]
+keywords = ["thesis", "laurea", "Laurea University of Applied Sciences", "template", "university", "applied-sciences"]
 categories = ["thesis"]
 disciplines = ["business"]
 compiler = "0.15.0"

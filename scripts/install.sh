@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Install laurea-templates as a local Typst package.
+# Install laurea-templates-unofficial as a local Typst package.
 #
 # Supports Linux and macOS. Running the script again re-copies the current
 # files into the package directory, so it also serves as an update.
@@ -13,7 +13,7 @@
 #
 set -euo pipefail
 
-PACKAGE_NAME="laurea-templates"
+PACKAGE_NAME="laurea-templates-unofficial"
 NAMESPACE="local"
 UNINSTALL=0
 WHERE=0
@@ -115,12 +115,12 @@ for entry in "typst.toml" "src" "template" "LICENSE" "README.md" "thumbnail.png"
 done
 
 # Keep the scaffolded template imports pinned to the installed version, so
-# `typst init @local/laurea-templates:$VERSION` always produces a compiling
+# `typst init @local/laurea-templates-unofficial:$VERSION` always produces a compiling
 # project even after a version bump.
 for t in "$VERSION_DIR"/template/*.typ; do
   [ -e "$t" ] || continue
   sed -E -i.bak \
-    -e "s#@(local|preview)/laurea-templates:[0-9]+\.[0-9]+\.[0-9]+#@local/laurea-templates:$VERSION#g" \
+    -e "s#@(local|preview)/laurea-templates-unofficial:[0-9]+\.[0-9]+\.[0-9]+#@local/laurea-templates-unofficial:$VERSION#g" \
     "$t" 2>/dev/null || true
   rm -f "$t.bak"
 done
@@ -129,12 +129,12 @@ if ! command -v typst >/dev/null 2>&1; then
   echo "warning: 'typst' was not found on PATH — install it from https://typst.app" >&2
 fi
 
-echo "Installed laurea-templates $VERSION to:"
+echo "Installed laurea-templates-unofficial $VERSION to:"
 echo "  $VERSION_DIR"
 echo
 echo "Use it in any document:"
-echo "  #import \"@local/laurea-templates:$VERSION\": thesis, appendix"
+echo "  #import \"@local/laurea-templates-unofficial:$VERSION\": thesis, appendix"
 echo "Or scaffold a new project:"
-echo "  typst init @local/laurea-templates:$VERSION my-thesis"
+echo "  typst init @local/laurea-templates-unofficial:$VERSION my-thesis"
 echo
 echo "Check for updates later by re-running this script."

@@ -3,9 +3,20 @@
 // Font: Aptos 11pt, line spacing 1.5
 // Cover margins: L 2cm, R 1cm, T 6.8cm, B 1.5cm
 // Body margins: L 4cm, R 2cm, T 2.7cm, B 1.5cm
-// Author: Mikko Tuomikoski — License: CC BY-SA 3.0
+// Author: Mikko Tuomikoski — License: MIT
 
 #import "appendix.typ": *
+
+// Logo/bar images: a path inside this package (str), or the user's own image
+// content, e.g. `logo-path: image("my-logo.png")`. A str path is always
+// resolved inside the package, so users pass their own file as content.
+#let _asset(src, width) = if type(src) == str {
+  image(src, width: width)
+} else {
+  set image(width: width)
+  src
+}
+
 
 /// Laurea thesis template matching the official Word template exactly.
 ///
@@ -18,7 +29,8 @@
 /// - abstract (str): Abstract text.
 /// - keywords (array): List of 3–5 keywords.
 /// - page-count (int): Total page number (for abstract field).
-/// - logo-path (str): Path to the Laurea logo file.
+/// - logo-path (str, content): Laurea logo: a file in the package, or your own `image(..)`.
+/// - bar-path (str, content): Cover bar: a file in the package, or your own `image(..)`.
 /// - csl-style (str): CSL style file path.
 /// - body (function): Document body.
 #let thesis(
@@ -149,7 +161,7 @@ set par(
       header: if show-header {
       context {
         place(dx: 2cm, dy: 2cm)[
-          #image(logo-path, width: 3cm)
+          #_asset(logo-path, 3cm)
         ]
       }
       },
@@ -190,7 +202,7 @@ set par(
 
     // Publisher at bottom
     #block(width: 100% - 3cm)[
-      #image(bar-path, width: 100%)
+      #_asset(bar-path, 100%)
     ]
   ]
 

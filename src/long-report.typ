@@ -2,9 +2,20 @@
 // Based on the official "Long document template with logo.docx"
 // Uses SFS 2487 standard layout (2cm left, 1cm other margins)
 // Author: Mikko Tuomikoski
-// License: CC BY-SA 3.0
+// License: MIT
 
 #import "appendix.typ": *
+
+// Logo/bar images: a path inside this package (str), or the user's own image
+// content, e.g. `logo-path: image("my-logo.png")`. A str path is always
+// resolved inside the package, so users pass their own file as content.
+#let _asset(src, width) = if type(src) == str {
+  image(src, width: width)
+} else {
+  set image(width: width)
+  src
+}
+
 
 /// Laurea long document template (reports, essays, longer assignments).
 ///
@@ -13,7 +24,7 @@
 /// - teacher (str): Teacher's name (optional).
 /// - study-unit (str): Study unit / course name (optional).
 /// - date (str): Date when ready.
-/// - logo-path (str): Path to the Laurea logo file.
+/// - logo-path (str, content): Laurea logo: a file in the package, or your own `image(..)`.
 /// - csl-style (str): CSL style file path.
 /// - body (function): Document body.
 #let long-report(
@@ -103,7 +114,7 @@
       columns: (50%,1fr, 1cm),
     [  
       #v(1cm)
-      #image(logo-path, width: 60%)
+      #_asset(logo-path, 60%)
       // Authors (alphabetical, comma-separated)
       #block(width: 100%)[
         #set text(size: 11pt)

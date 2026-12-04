@@ -29,7 +29,7 @@ jobs:
       - name: Check the starters import this version
         run: |
           VERSION=${{ steps.meta.outputs.version }}
-          stale=$(grep -nE '@(local|preview)/laurea-templates:[0-9]+\.[0-9]+\.[0-9]+' template/*.typ | grep -v "laurea-templates:${VERSION}\"" || true)
+          stale=$(grep -nE '@(local|preview)/laurea-templates-unofficial:[0-9]+\.[0-9]+\.[0-9]+' template/*.typ | grep -v "laurea-templates-unofficial:${VERSION}\"" || true)
           if [[ -n "$stale" ]]; then
             echo "Starters import another version than ${VERSION}:" >&2
             echo "$stale" >&2

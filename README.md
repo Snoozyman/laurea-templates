@@ -7,6 +7,8 @@ Typst templates matching the official Laurea University of Applied Sciences Word
 
 Both are shipped as a single Typst package and share a common appendix module.
 
+This is an unofficial package. It is not made or endorsed by Laurea University of Applied Sciences.
+
 ## Features
 
 Thesis:
@@ -57,12 +59,12 @@ cd laurea-templates
 bash scripts/install.sh
 ```
 
-This copies the package into Typst's local packages directory, on macOS `~/Library/Application Support/typst/packages/local/laurea-templates/<version>` and on Linux `~/.local/share/typst/packages/local/laurea-templates/<version>`. Re-run the script after pulling updates, uninstall with `bash scripts/install.sh --uninstall`, or print the install path with `--where`.
+This copies the package into Typst's local packages directory, on macOS `~/Library/Application Support/typst/packages/local/laurea-templates-unofficial/<version>` and on Linux `~/.local/share/typst/packages/local/laurea-templates-unofficial/<version>`. Re-run the script after pulling updates, uninstall with `bash scripts/install.sh --uninstall`, or print the install path with `--where`.
 
 Then scaffold a new project:
 
 ```bash
-typst init @local/laurea-templates:0.2.2 my-thesis
+typst init @local/laurea-templates-unofficial:0.3.0 my-thesis
 cd my-thesis
 typst compile main.typ
 ```
@@ -71,17 +73,23 @@ The project folder contains both the thesis (`main.typ`) and long-report (`long-
 
 ### From Typst Universe
 
-Not published on Typst Universe yet. Until it is, install it locally as above.
+```bash
+typst init @preview/laurea-templates-unofficial:0.3.0 my-thesis
+cd my-thesis
+typst compile main.typ
+```
+
+The starter files import `@preview/laurea-templates-unofficial`. The install script rewrites that import to `@local` when you install locally.
 
 ### Manual local install (alternative)
 
 ```bash
-mkdir -p ~/.local/share/typst/packages/local/laurea-templates/0.2.2
-cp -r src typst.toml ~/.local/share/typst/packages/local/laurea-templates/0.2.2/
-cp -r template ~/.local/share/typst/packages/local/laurea-templates/0.2.2/
+mkdir -p ~/.local/share/typst/packages/local/laurea-templates-unofficial/0.3.0
+cp -r src typst.toml ~/.local/share/typst/packages/local/laurea-templates-unofficial/0.3.0/
+cp -r template ~/.local/share/typst/packages/local/laurea-templates-unofficial/0.3.0/
 ```
 
-Then compile the template:
+The starters import `@preview/laurea-templates-unofficial`, so change their import to `@local/laurea-templates-unofficial:0.3.0` after a manual install. Then compile the template:
 
 ```bash
 typst compile template/main.typ
@@ -101,7 +109,7 @@ Both examples reference the sample bibliography at `template/references.bib`.
 ### Thesis
 
 ```typ
-#import "@local/laurea-templates:0.2.2": thesis, appendix
+#import "@preview/laurea-templates-unofficial:0.3.0": thesis, appendix
 
 #show: thesis.with(
   title: [Digital Transformation in SMEs],
@@ -123,7 +131,7 @@ Both examples reference the sample bibliography at `template/references.bib`.
 ### Long report
 
 ```typ
-#import "@local/laurea-templates:0.2.2": long-report, appendix
+#import "@preview/laurea-templates-unofficial:0.3.0": long-report, appendix
 
 #show: long-report.with(
   title: [Digital Transformation in SMEs],
@@ -154,11 +162,17 @@ Both examples reference the sample bibliography at `template/references.bib`.
 | `abstract` | str | `"Abstract text here."` | Abstract text |
 | `keywords` | array | `()` | List of 3–5 keywords |
 | `page-count` | int | `0` | Total page count (shown on abstract page) |
-| `logo-path` | str | `"laurea-logo.png"` | Path to Laurea logo file |
-| `bar-path` | str | `"bar-image.png"` | Path to gradient bar image |
+| `logo-path` | str\|content | `"laurea-logo.png"` | Logo: a file bundled in the package, or your own `image("…")` |
+| `bar-path` | str\|content | `"bar-image.png"` | Cover bar: a file bundled in the package, or your own `image("…")` |
 | `csl-style` | str | `"laurea-harvard.csl"` | CSL style file path |
 
 The citation style is applied automatically via the `csl-style` parameter. To render your bibliography, call `#bibliography("your-file.bib")` yourself at the end of the document — the `.bib` path resolves relative to your document, and the style is applied for you.
+
+To use your own logo file, pass it as an image. A plain string is looked up inside the package, so it can't point to a file in your project:
+
+```typ
+#show: thesis.with(logo-path: image("my-logo.png"))
+```
 
 ### `long-report`
 
@@ -170,7 +184,7 @@ The citation style is applied automatically via the `csl-style` parameter. To re
 | `teacher` | str\|none | `none` | Teacher's name (optional) |
 | `study-unit` | str\|none | `none` | Study unit / course name (optional) |
 | `document-type` | str | `"Report"` | Document type (e.g. "Report") |
-| `logo-path` | str | `"laurea-logo-vaaka.png"` | Path to the Laurea logo file |
+| `logo-path` | str\|content | `"laurea-logo-vaaka.png"` | Logo: a file bundled in the package, or your own `image("…")` |
 | `csl-style` | str | `"laurea-harvard.csl"` | CSL style file path |
 
 As with `thesis`, render your bibliography with `#bibliography("your-file.bib")` at the end of the document; the style is applied automatically.
@@ -241,6 +255,12 @@ As shown by @verhoef2021 and @braun2006...
 
 ## License
 
-The package is MIT licensed, see [LICENSE](LICENSE). The starter files in `template/` are MIT-0: copy them into your own documents without keeping a notice.
+The package is licensed under `MIT AND MIT-0 AND CC-BY-SA-3.0`:
 
-The Laurea logos are trademarks of Laurea University of Applied Sciences and are not covered by the license.
+- **MIT:** the package code in `src/`, see [LICENSE](LICENSE).
+- **MIT-0:** the starter files in `template/`. Copy them into your own documents without keeping a notice.
+- **CC BY-SA 3.0:** the citation style `src/laurea-harvard.csl`, as stated in the file ([license text](https://creativecommons.org/licenses/by-sa/3.0/legalcode)).
+
+### Laurea logos
+
+`src/laurea-logo.png`, `src/laurea-logo-vaaka.png` and `src/bar-image.png` are Laurea University of Applied Sciences' visual identity and are not covered by the licenses above. Laurea publishes its logos for download in its [media bank](https://media.laurea.fi), linked from its [media page](https://www.laurea.fi/en/about-us/for-the-media/); questions about using them go to viestinta@laurea.fi.
