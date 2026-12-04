@@ -119,8 +119,8 @@ done
 # project even after a version bump.
 for t in "$VERSION_DIR"/template/*.typ; do
   [ -e "$t" ] || continue
-  sed -i.bak \
-    -e "s#@\(local\|preview\)/laurea-templates:[0-9]\+\.[0-9]\+\.[0-9]\+#@local/laurea-templates:$VERSION#g" \
+  sed -E -i.bak \
+    -e "s#@(local|preview)/laurea-templates:[0-9]+\.[0-9]+\.[0-9]+#@local/laurea-templates:$VERSION#g" \
     "$t" 2>/dev/null || true
   rm -f "$t.bak"
 done
