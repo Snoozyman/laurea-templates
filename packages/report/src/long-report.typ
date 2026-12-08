@@ -115,7 +115,9 @@
   let doc_header = context {
     set par(..default_par, leading: 0.5em, first-line-indent: 0pt)
     grid(
-      columns: (50%,1fr, 1cm),
+      // The page number column sizes to its content: a fixed width wrapped
+      // "10 (12)" onto a second line that the header's negative space hid.
+      columns: (50%, 1fr, auto),
     [  
       #v(1cm)
       #_asset(logo-path, 60%)
@@ -140,7 +142,7 @@
             #v(1cm)
       #align(left + horizon)[
         #v(-4em)
-        #counter(page).display() (#counter(page).final().first())
+        #box[#counter(page).display() (#counter(page).final().first())]
       ]
     ]
     )
