@@ -1,26 +1,29 @@
 #!/usr/bin/env bash
 #
-# Install laurea-templates-unofficial as a local Typst package.
+# Install the Laurea packages as local Typst packages (@local).
 #
 # Supports Linux and macOS. Running the script again re-copies the current
-# files into the package directory, so it also serves as an update.
+# files into the package directories, so it also serves as an update.
+# The report package needs the thesis package, so `report` installs both.
 #
 # Usage:
-#   bash scripts/install.sh               # install or update
-#   bash scripts/install.sh --where       # print the install path and exit
-#   bash scripts/install.sh --uninstall   # remove the installed package version
-#   bash scripts/install.sh --prefix DIR  # override the data directory (testing)
+#   bash scripts/install.sh [PACKAGE..]            # install or update (default: all)
+#   bash scripts/install.sh --where [PACKAGE..]    # print the install paths and exit
+#   bash scripts/install.sh --uninstall [PACKAGE..]
+#   bash scripts/install.sh --prefix DIR           # override the data directory (testing)
+#
+# PACKAGE is `thesis` or `report`, the directory names under packages/.
 #
 set -euo pipefail
 
-PACKAGE_NAME="laurea-templates-unofficial"
 NAMESPACE="local"
 UNINSTALL=0
 WHERE=0
 DATA_DIR=""
+SELECTED=()
 
 usage() {
-  sed -n '2,16p' "$0"
+  sed -n '2,17p' "$0"
   exit "${1:-0}"
 }
 
@@ -47,16 +50,19 @@ while [ "$#" -gt 0 ]; do
       shift
       ;;
     -h | --help) usage ;;
-    *) echo "error: unknown option: $1" >&2; usage 1 ;;
+    -*) echo "error: unknown option: $1" >&2; usage 1 ;;
+    *)
+      [ -f "$REPO_ROOT/packages/$1/typst.toml" ] || { echo "error: unknown package: $1 (expected thesis or report)" >&2; exit 1; }
+      SELECTED+=("$1")
+      ;;
   esac
   shift
 done
 
-# Read the package version from typst.toml.
-VERSION="$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' "$REPO_ROOT/typst.toml" | head -n 1)"
-if [ -z "$VERSION" ]; then
-  echo "error: could not read the version from $REPO_ROOT/typst.toml" >&2
-  exit 1
+# Default to every package; the report needs the thesis, so add it first.
+[ "${#SELECTED[@]}" -gt 0 ] || SELECTED=(thesis report)
+if [ "$UNINSTALL" -eq 0 ] && [[ " ${SELECTED[*]} " == *" report "* ]] && [[ " ${SELECTED[*]} " != *" thesis "* ]]; then
+  SELECTED=(thesis "${SELECTED[@]}")
 fi
 
 if [ -z "$DATA_DIR" ]; then
@@ -69,72 +75,68 @@ if [ -z "$DATA_DIR" ]; then
       ;;
   esac
 fi
-
 PACKAGES_DIR="$DATA_DIR/typst/packages"
-VERSION_DIR="$PACKAGES_DIR/$NAMESPACE/$PACKAGE_NAME/$VERSION"
 
-# Refuse to touch anything outside the typst packages tree.
-case "$VERSION_DIR" in
-  "$PACKAGES_DIR"/"$NAMESPACE"/"$PACKAGE_NAME"/*) ;;
-  *)
-    echo "error: refusing to operate on $VERSION_DIR (outside the typst packages tree)" >&2
-    exit 1
-    ;;
-esac
+toml_field() { sed -n "s/^$1 *= *\"\\([^\"]*\\)\".*/\\1/p" "$2" | head -n 1; }
 
-if [ "$WHERE" -eq 1 ]; then
-  echo "$VERSION_DIR"
-  exit 0
-fi
-
-if [ "$UNINSTALL" -eq 1 ]; then
-  if [ -e "$VERSION_DIR" ]; then
-    rm -rf "$VERSION_DIR"
-    echo "Removed $VERSION_DIR"
-  else
-    echo "Nothing installed at $VERSION_DIR"
-  fi
-  exit 0
-fi
-
-# Install / update.
-for required in "typst.toml" "src/lib.typ" "template/main.typ"; do
-  if [ ! -e "$REPO_ROOT/$required" ]; then
-    echo "error: missing $REPO_ROOT/$required — run the script from the repository root" >&2
-    exit 1
-  fi
+# Every Laurea package this repo ships, for rewriting imports to @local.
+ALL_NAMES=()
+for manifest in "$REPO_ROOT"/packages/*/typst.toml; do
+  ALL_NAMES+=("$(toml_field name "$manifest")")
 done
 
-rm -rf "$VERSION_DIR"
-mkdir -p "$VERSION_DIR"
+for pkg in "${SELECTED[@]}"; do
+  PKG_DIR="$REPO_ROOT/packages/$pkg"
+  NAME="$(toml_field name "$PKG_DIR/typst.toml")"
+  VERSION="$(toml_field version "$PKG_DIR/typst.toml")"
+  [ -n "$NAME" ] && [ -n "$VERSION" ] || { echo "error: could not read name/version from $PKG_DIR/typst.toml" >&2; exit 1; }
+  VERSION_DIR="$PACKAGES_DIR/$NAMESPACE/$NAME/$VERSION"
 
-for entry in "typst.toml" "src" "template" "LICENSE" "README.md" "thumbnail.png"; do
-  if [ -e "$REPO_ROOT/$entry" ]; then
-    cp -R "$REPO_ROOT/$entry" "$VERSION_DIR/"
+  # Refuse to touch anything outside the typst packages tree.
+  case "$VERSION_DIR" in
+    "$PACKAGES_DIR"/"$NAMESPACE"/laurea-*-unofficial/*) ;;
+    *)
+      echo "error: refusing to operate on $VERSION_DIR (outside the typst packages tree)" >&2
+      exit 1
+      ;;
+  esac
+
+  if [ "$WHERE" -eq 1 ]; then
+    echo "$VERSION_DIR"
+    continue
   fi
+
+  if [ "$UNINSTALL" -eq 1 ]; then
+    if [ -e "$VERSION_DIR" ]; then
+      rm -rf "$VERSION_DIR"
+      echo "Removed $VERSION_DIR"
+    else
+      echo "Nothing installed at $VERSION_DIR"
+    fi
+    continue
+  fi
+
+  rm -rf "$VERSION_DIR"
+  mkdir -p "$VERSION_DIR"
+  for entry in typst.toml src template LICENSE README.md thumbnail.png; do
+    [ -e "$PKG_DIR/$entry" ] && cp -R "$PKG_DIR/$entry" "$VERSION_DIR/"
+  done
+
+  # The sources and starters import @preview, which only resolves once the
+  # packages are on Typst Universe. Point every Laurea import at @local.
+  # Versions are kept as written: the repo pins them to the current ones.
+  for f in "$VERSION_DIR"/src/*.typ "$VERSION_DIR"/template/*.typ; do
+    [ -e "$f" ] || continue
+    for n in "${ALL_NAMES[@]}"; do
+      sed -E -i.bak "s#@preview/${n}:#@local/${n}:#g" "$f"
+      rm -f "$f.bak"
+    done
+  done
+
+  echo "Installed $NAME $VERSION to $VERSION_DIR"
+  echo "  typst init @local/$NAME:$VERSION my-project"
 done
 
-# Keep the scaffolded template imports pinned to the installed version, so
-# `typst init @local/laurea-templates-unofficial:$VERSION` always produces a compiling
-# project even after a version bump.
-for t in "$VERSION_DIR"/template/*.typ; do
-  [ -e "$t" ] || continue
-  sed -E -i.bak \
-    -e "s#@(local|preview)/laurea-templates-unofficial:[0-9]+\.[0-9]+\.[0-9]+#@local/laurea-templates-unofficial:$VERSION#g" \
-    "$t" 2>/dev/null || true
-  rm -f "$t.bak"
-done
-
-if ! command -v typst >/dev/null 2>&1; then
+if [ "$WHERE" -eq 0 ] && [ "$UNINSTALL" -eq 0 ] && ! command -v typst >/dev/null 2>&1; then
   echo "warning: 'typst' was not found on PATH — install it from https://typst.app" >&2
 fi
-
-echo "Installed laurea-templates-unofficial $VERSION to:"
-echo "  $VERSION_DIR"
-echo
-echo "Use it in any document:"
-echo "  #import \"@local/laurea-templates-unofficial:$VERSION\": thesis, appendix"
-echo "Or scaffold a new project:"
-echo "  typst init @local/laurea-templates-unofficial:$VERSION my-thesis"
-echo
-echo "Check for updates later by re-running this script."

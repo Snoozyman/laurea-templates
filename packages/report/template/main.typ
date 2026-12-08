@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT-0
 // Example usage of the Laurea long-report template; this file is yours to change.
-// Compile with: typst compile long-report.typ
+// Compile with: typst compile main.typ
 
-#import "@preview/laurea-templates-unofficial:0.3.1": long-report, appendix
+#import "@preview/laurea-report-unofficial:0.1.0": long-report, appendix
 
 #show: long-report.with(
   title: [Digital Transformation in Small and Medium-sized Enterprises],

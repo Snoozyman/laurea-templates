@@ -1,7 +1,8 @@
 name: Release
 on:
   push:
-    tags: [v*]
+    # One tag per package: thesis-v0.1.0, report-v0.1.0.
+    tags: ["*-v*"]
 
 permissions:
   contents: write
@@ -16,31 +17,36 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Read package version
+      - name: Read package and version
         id: meta
         run: |
-          VERSION=$(grep '^version' typst.toml | head -1 | cut -d'"' -f2)
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-
-      - name: Validate tag matches version
-        run: |
-          if [[ "${{ steps.meta.outputs.tag }}" != "v${{ steps.meta.outputs.version }}" ]]; then
-            echo "Tag ${{ steps.meta.outputs.tag }} does not match version ${{ steps.meta.outputs.version }}" >&2
+          TAG="${GITHUB_REF_NAME}"
+          PKG="${TAG%-v*}"
+          MANIFEST="packages/${PKG}/typst.toml"
+          if [[ ! -f "$MANIFEST" ]]; then
+            echo "Tag ${TAG} names no package (no ${MANIFEST})" >&2
             exit 1
           fi
+          NAME=$(grep '^name' "$MANIFEST" | head -1 | cut -d'"' -f2)
+          VERSION=$(grep '^version' "$MANIFEST" | head -1 | cut -d'"' -f2)
+          if [[ "$TAG" != "${PKG}-v${VERSION}" ]]; then
+            echo "Tag ${TAG} does not match ${NAME} ${VERSION}" >&2
+            exit 1
+          fi
+          echo "pkg=${PKG}" >> "$GITHUB_OUTPUT"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Create archive
         run: |
-          PKG_NAME=$(grep '^name' typst.toml | head -1 | cut -d'"' -f2)
-          VERSION=${{ steps.meta.outputs.version }}
           mkdir -p dist
-          zip -r "dist/${PKG_NAME}-${VERSION}.zip" \
-            typst.toml src/ template/ thumbnail.png LICENSE README.md
+          cd "packages/${{ steps.meta.outputs.pkg }}"
+          zip -r "../../dist/${{ steps.meta.outputs.name }}-${{ steps.meta.outputs.version }}.zip" .
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
+          name: ${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }}
           files: dist/*.zip
           make_latest: true
           generate_release_notes: true

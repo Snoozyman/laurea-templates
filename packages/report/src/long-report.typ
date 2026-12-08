@@ -4,7 +4,8 @@
 // Author: Mikko Tuomikoski
 // License: MIT
 
-#import "appendix.typ": *
+// Appendices and the citation style come from the thesis package.
+#import "@preview/laurea-thesis-unofficial:0.1.0": laurea-harvard, render-appendices
 
 // Logo/bar images: a path inside this package (str), or the user's own image
 // content, e.g. `logo-path: image("my-logo.png")`. A str path is always
@@ -19,13 +20,14 @@
 
 /// Laurea long document template (reports, essays, longer assignments).
 ///
-/// - title (str): Document title.
+/// - title (content): Document title.
 /// - authors (array): List of author names (alphabetical order).
 /// - teacher (str): Teacher's name (optional).
 /// - study-unit (str): Study unit / course name (optional).
 /// - date (str): Date when ready.
 /// - logo-path (str, content): Laurea logo: a file in the package, or your own `image(..)`.
-/// - csl-style (str): CSL style file path.
+/// - csl-style (bytes, str): CSL style: Laurea Harvard by default, your own as bytes, or a built-in style name.
+/// - font (str, array): Font family, or a list tried in order.
 /// - body (function): Document body.
 #let long-report(
   title: "Document Title",
@@ -35,7 +37,9 @@
   document-type: "Report",
   date: "Day Month Year",
   logo-path: "laurea-logo-vaaka.png",
-  csl-style: "laurea-harvard.csl",
+  csl-style: laurea-harvard,
+  // Free fallbacks for systems without Aptos; see README § Fonts.
+  font: ("Aptos", "Open Sans", "Noto Sans"),
   body,
 ) = {
   // ── Page setup (SFS 2487) ───────────────────────────────────
@@ -60,7 +64,7 @@
 
   // ── Typography ──────────────────────────────────────────────
   let default_text = (
-    font: ("Aptos"),
+    font: font,
     size: 11pt,
     lang: "en",
   )
@@ -200,7 +204,7 @@
   show link: set text(fill: blue.darken(20%))
 
   // ── Bibliography defaults ───────────────────────────────────
-  // The style resolves relative to this file (src/); the user's own
+  // The style comes from the thesis package as bytes; the user's own
   // `#bibliography("refs.bib")` call resolves relative to their document.
   set bibliography(style: csl-style, title: none)
   
@@ -282,7 +286,7 @@
   // ════════════════════════════════════════════════════════════
   // APPENDICES
   // ════════════════════════════════════════════════════════════
-  render_appendices()
+  render-appendices()
 
   set bibliography()
 }
