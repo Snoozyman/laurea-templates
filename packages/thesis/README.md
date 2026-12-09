@@ -85,6 +85,33 @@ The citation style is applied for you. Call `#bibliography("your-file.bib")` at 
 According to @westerman2014, digital transformation...
 ```
 
+The package has two styles, because Laurea's English and Finnish guidelines differ in punctuation:
+
+- `"laurea-harvard.csl"` (default) follows the English *Guidelines for Referencing*.
+- `"laurea-harvard-fi.csl"` follows the Finnish *Lähdeviitteet ja lähteiden merkitseminen Laureassa*. Use it with `csl-style: "laurea-harvard-fi.csl"`.
+
+To get the guidelines' output, fill in your references like this:
+
+- **Page numbers:** write `@smith2008[121]`, not `@smith2008[p. 121]`. The guidelines don't use "p." or "s." in citations.
+- **Edition:** leave it empty for a first edition, which the guidelines leave out.
+- **Theses:** put the degree and programme in the thesis type (BibTeX `type`), e.g. "BBA thesis. Business management" or "AMK-opinnäytetyö. Sosionomikoulutus", and the university in `school`.
+- **E-books, videos:** put "E-kirja", "Ebook" or "[video]" in the BibTeX `type` field.
+- **Laws:** Typst's BibTeX reader has no type for laws, so add them in a Hayagriva YAML file next to your `.bib` and pass both, `#bibliography(("references.bib", "laws.yml"))`. A short title, e.g. "HL", replaces the full title in citations:
+
+  ```yaml
+  amk-laki:
+    type: legislation
+    title: Ammattikorkeakoululaki
+    serial-number: 932/2014
+  ```
+
+  This gives "(Ammattikorkeakoululaki 932/2014)" in the text and "Ammattikorkeakoululaki 932/2014." in the list.
+
+The style can't do these, so check them by hand:
+
+- Outside brackets, write "and" (English) or "ja" (Finnish) yourself instead of "&".
+- The separate list of unpublished sources goes under its own heading.
+
 ### Appendices
 
 ```typ
@@ -119,7 +146,7 @@ To use another font everywhere, cover pages included, pass it to the template: `
 
 ## For other packages
 
-The package also exports what `laurea-report-unofficial` shares with it: `render-appendices()`, which prints the collected appendices, and `laurea-harvard`, the citation style as bytes for `set bibliography(style: ..)`.
+The package also exports what `laurea-report-unofficial` shares with it: `render-appendices()`, which prints the collected appendices, and `laurea-harvard` and `laurea-harvard-fi`, the citation styles as bytes for `set bibliography(style: ..)`.
 
 ## License
 
@@ -127,7 +154,7 @@ The package is licensed under `MIT AND MIT-0 AND CC-BY-SA-3.0`:
 
 - **MIT:** the package code in `src/`, see [LICENSE](LICENSE).
 - **MIT-0:** the starter files in `template/`. Copy them into your own documents without keeping a notice.
-- **CC BY-SA 3.0:** the citation style `src/laurea-harvard.csl`, under the [Creative Commons Attribution-ShareAlike 3.0 License](https://creativecommons.org/licenses/by-sa/3.0/). It builds on the [Haaga-Helia University of Applied Sciences style](https://github.com/citation-style-language/styles/blob/master/haaga-helia-university-of-applied-sciences-harvard.csl) by Mika Rautio, from the CSL style repository, which uses the same license.
+- **CC BY-SA 3.0:** the citation styles `src/laurea-harvard.csl` and `src/laurea-harvard-fi.csl`, under the [Creative Commons Attribution-ShareAlike 3.0 License](https://creativecommons.org/licenses/by-sa/3.0/). It builds on the [Haaga-Helia University of Applied Sciences style](https://github.com/citation-style-language/styles/blob/master/haaga-helia-university-of-applied-sciences-harvard.csl) by Mika Rautio, from the CSL style repository, which uses the same license.
 
 `src/laurea-logo.png` and `src/bar-image.png` are part of Laurea University of Applied Sciences' visual identity and are not covered by these licenses. Laurea publishes its logos for download in its [media bank](https://media.laurea.fi), linked from its [media page](https://www.laurea.fi/en/about-us/for-the-media/); questions about using them go to viestinta@laurea.fi.
 

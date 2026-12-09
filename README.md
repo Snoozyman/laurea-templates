@@ -59,4 +59,4 @@ Tag the package's version as `thesis-v0.1.0` or `report-v0.1.0`. The release wor
 
 ## License
 
-Each package is licensed under `MIT AND MIT-0`; see its `LICENSE`. The thesis package's citation style, `laurea-harvard.csl`, is under CC BY-SA 3.0 instead; the thesis README has the details. The Laurea logos in the packages are Laurea's and are not covered by these licenses.
+Each package is licensed under `MIT AND MIT-0`; see its `LICENSE`. The thesis package's citation styles, `laurea-harvard.csl` and `laurea-harvard-fi.csl`, are under CC BY-SA 3.0 instead; the thesis README has the details. The Laurea logos in the packages are Laurea's and are not covered by these licenses.
