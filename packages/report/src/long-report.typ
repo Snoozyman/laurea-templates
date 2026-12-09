@@ -5,7 +5,7 @@
 // License: MIT
 
 // Appendices and the citation style come from the thesis package.
-#import "@preview/laurea-thesis-unofficial:0.1.0": laurea-harvard, render-appendices
+#import "@preview/laurea-thesis-unofficial:0.1.1": laurea-harvard, render-appendices
 
 // Logo/bar images: a path inside this package (str), or the user's own image
 // content, e.g. `logo-path: image("my-logo.png")`. A str path is always

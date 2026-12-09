@@ -10,7 +10,7 @@ Unofficial Typst templates for Laurea University of Applied Sciences (Finland), 
 To use them, start from Typst Universe:
 
 ```bash
-typst init @preview/laurea-thesis-unofficial:0.1.0 my-thesis
+typst init @preview/laurea-thesis-unofficial:0.1.1 my-thesis
 typst init @preview/laurea-report-unofficial:0.1.0 my-report
 ```
 
@@ -51,11 +51,11 @@ less scripts/install.sh   # read a downloaded script before you run it
 bash scripts/install.sh   # or: bash scripts/install.sh thesis
 ```
 
-The script copies the packages to Typst's local package directory (`~/.local/share/typst/packages/local/` on Linux, `~/Library/Application Support/typst/packages/local/` on macOS) and rewrites their `@preview` imports to `@local`. Then use `typst init @local/laurea-thesis-unofficial:0.1.0 my-thesis`, or import `@local/...` in your document. Re-run the script after pulling, and remove the packages with `--uninstall`.
+The script copies the packages to Typst's local package directory (`~/.local/share/typst/packages/local/` on Linux, `~/Library/Application Support/typst/packages/local/` on macOS) and rewrites their `@preview` imports to `@local`. Then use `typst init @local/laurea-thesis-unofficial:0.1.1 my-thesis`, or import `@local/...` in your document. Re-run the script after pulling, and remove the packages with `--uninstall`.
 
 ### Releasing
 
-Tag the package's version as `thesis-v0.1.0` or `report-v0.1.0`. The release workflow checks that the tag matches the package's `typst.toml` and attaches a zip of that package directory to a GitHub release.
+Tag the package's version as `thesis-v0.1.1` or `report-v0.1.0`. The release workflow checks that the tag matches the package's `typst.toml` and attaches a zip of that package directory to a GitHub release.
 
 ## License
 

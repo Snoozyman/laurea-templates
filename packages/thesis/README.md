@@ -20,7 +20,7 @@ For reports, essays and other long assignments, use [`laurea-report-unofficial`]
 In the Typst web app, choose **Start from template** and search for `laurea-thesis-unofficial`. On the command line:
 
 ```bash
-typst init @preview/laurea-thesis-unofficial:0.1.0 my-thesis
+typst init @preview/laurea-thesis-unofficial:0.1.1 my-thesis
 cd my-thesis
 typst watch main.typ
 ```
@@ -30,7 +30,7 @@ The new project has a complete example thesis in `main.typ` and a sample `refere
 ## Usage
 
 ```typ
-#import "@preview/laurea-thesis-unofficial:0.1.0": thesis, appendix
+#import "@preview/laurea-thesis-unofficial:0.1.1": thesis, appendix
 
 #show: thesis.with(
   title: [Digital Transformation in SMEs],

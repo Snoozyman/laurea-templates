@@ -1,6 +1,6 @@
 [package]
 name = "laurea-thesis-unofficial"
-version = "0.1.0"
+version = "0.1.1"
 entrypoint = "src/lib.typ"
 authors = ["Mikko Tuomikoski"]
 license = "MIT AND MIT-0 AND CC-BY-SA-3.0"
