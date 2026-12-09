@@ -123,10 +123,11 @@ The package also exports what `laurea-report-unofficial` shares with it: `render
 
 ## License
 
-The package is licensed under `MIT AND MIT-0`:
+The package is licensed under `MIT AND MIT-0 AND CC-BY-SA-3.0`:
 
-- **MIT:** the package code and the citation style in `src/`, see [LICENSE](LICENSE).
+- **MIT:** the package code in `src/`, see [LICENSE](LICENSE).
 - **MIT-0:** the starter files in `template/`. Copy them into your own documents without keeping a notice.
+- **CC BY-SA 3.0:** the citation style `src/laurea-harvard.csl`, under the [Creative Commons Attribution-ShareAlike 3.0 License](https://creativecommons.org/licenses/by-sa/3.0/). It builds on the [Haaga-Helia University of Applied Sciences style](https://github.com/citation-style-language/styles/blob/master/haaga-helia-university-of-applied-sciences-harvard.csl) by Mika Rautio, from the CSL style repository, which uses the same license.
 
 `src/laurea-logo.png` and `src/bar-image.png` are part of Laurea University of Applied Sciences' visual identity and are not covered by these licenses. Laurea publishes its logos for download in its [media bank](https://media.laurea.fi), linked from its [media page](https://www.laurea.fi/en/about-us/for-the-media/); questions about using them go to viestinta@laurea.fi.
 
